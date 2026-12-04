@@ -5,8 +5,8 @@ import { useRouter } from "next/router";
 
 const roomData = {
   1: {
-    name: "Single Occupancy Room",
-    price: 12000,
+    name: "Single Occupancy Room With Food",
+    price: 16000,
     sharing: "Private Room",
     image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1200",
     description:
@@ -16,6 +16,7 @@ const roomData = {
       "Wardrobe",
       "Study table",
       "Chair",
+      "Meals included",
       "Wi-Fi access",
       "Housekeeping (as provided)",
       "Power backup (if available)",
@@ -23,8 +24,8 @@ const roomData = {
     occupancy: "1 Person",
   },
   2: {
-    name: "Double Sharing Room",
-    price: 8000,
+    name: "Double Sharing Room With Food",
+    price: 8500,
     sharing: "2 Person Sharing",
     image: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1200",
     description:
@@ -33,28 +34,12 @@ const roomData = {
       "2 Beds",
       "Wardrobe / Storage",
       "Study area",
+      "Meals included",
       "Wi-Fi access",
       "Housekeeping (as provided)",
       "Power backup (if available)",
     ],
     occupancy: "2 Persons",
-  },
-  3: {
-    name: "Triple Sharing Room",
-    price: 6500,
-    sharing: "3 Person Sharing",
-    image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200",
-    description:
-      "An economical accommodation option with shared living space and essential facilities for everyday comfort.",
-    facilities: [
-      "3 Beds",
-      "Shared Storage",
-      "Study area",
-      "Wi-Fi access",
-      "Housekeeping (as provided)",
-      "Power backup (if available)",
-    ],
-    occupancy: "3 Persons",
   },
 };
 
@@ -90,7 +75,10 @@ export default function RoomDetails() {
               alt="Crossing PG"
             />
           </Link>
-          <Link href="/#rooms" className="back-link">
+          <Link
+            href="/#rooms"
+            className="back-link"
+          >
             ← Back to Rooms
           </Link>
         </header>
@@ -121,7 +109,7 @@ export default function RoomDetails() {
                 </div>
                 <div>
                   <span>🏠</span>
-                  <strong>Noida</strong>
+                  <strong>Ghaziabad</strong>
                   <small>Location</small>
                 </div>
                 <div>
@@ -154,27 +142,21 @@ export default function RoomDetails() {
               <span>Monthly Rent</span>
               <h2>
                 ₹{room.price.toLocaleString("en-IN")}
-                <small> / month</small>
+                <small> / person / month</small>
               </h2>
 
               <hr />
 
+              <p>✓ Food included in the monthly rent</p>
               <p>✓ Direct booking with property management</p>
               <p>✓ Room visit can be arranged</p>
               <p>✓ Availability confirmed by our team</p>
 
               <Link
-                href={{
-                  pathname: "/booking",
-                  query: { room: id },
-                }}
+                href="/#contact"
                 className="details-book-button"
               >
                 Book This Room →
-              </Link>
-
-              <Link href="/#contact" className="details-contact-button">
-                Send Enquiry
               </Link>
 
               <small className="booking-note">
