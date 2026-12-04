@@ -5,40 +5,30 @@ import Head from "next/head";
 const rooms = [
   {
     id: 1,
-    name: "Single Occupancy",
+    name: "Single Occupancy With Food",
     type: "Single",
-    price: 12000,
+    price: 16000,
     description: "Private room with personal space and comfortable furniture.",
     image:
       "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900",
-    features: ["Private Room", "Bed & Wardrobe", "Study Table"],
+    features: ["Private Room", "Bed & Wardrobe", "Study Table", "Food Included"],
   },
   {
     id: 2,
-    name: "Double Sharing",
+    name: "Double Sharing With Food",
     type: "Double",
-    price: 8000,
+    price: 8500,
     description: "Comfortable shared room with modern facilities.",
     image:
       "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=900",
-    features: ["2 Beds", "Attached Storage", "Study Area"],
-  },
-  {
-    id: 3,
-    name: "Triple Sharing",
-    type: "Triple",
-    price: 6500,
-    description: "Budget-friendly room for students and professionals.",
-    image:
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900",
-    features: ["3 Beds", "Shared Storage", "Common Facilities"],
+    features: ["2 Beds", "Attached Storage", "Study Area", "Food Included"],
   },
 ];
 
 const facilities = [
   { icon: "📶", title: "High-Speed Wi-Fi", desc: "Stay connected for work and study." },
   { icon: "📹", title: "CCTV Security", desc: "Security monitoring in common areas." },
-  { icon: "🍽️", title: "Food Facility", desc: "Meal facility as per property plan." },
+  { icon: "🍽️", title: "Food Facility", desc: "Food is included in the room rent." },
   { icon: "🧹", title: "Housekeeping", desc: "Clean and maintained living spaces." },
   { icon: "💧", title: "RO Drinking Water", desc: "Clean drinking water facility." },
   { icon: "⚡", title: "Power Backup", desc: "Backup facility during power cuts." },
@@ -49,15 +39,15 @@ const facilities = [
 const faqs = [
   {
     q: "Where is Crossing PG located?",
-    a: "Crossing PG is located in Noida, Uttar Pradesh. Contact us for the exact property address.",
+    a: "Crossing PG is located at Om Vihar Colony, behind ABES Engineering College, Crossing Republik, Ghaziabad, Uttar Pradesh 201016.",
   },
   {
     q: "What room options are available?",
-    a: "We plan to offer single, double-sharing and triple-sharing room options. Confirm current availability with our team.",
+    a: "We offer single and double-sharing room options. Confirm current availability with our team.",
   },
   {
     q: "Are meals available?",
-    a: "Meal availability and timings can be confirmed directly with the property management.",
+    a: "Food is included in the room rent. Contact the property team to confirm meal details and timings.",
   },
   {
     q: "How can I book a room?",
@@ -75,7 +65,7 @@ export default function Home() {
   const [form, setForm] = useState({
     name: "",
     phone: "",
-    room: "Double Sharing",
+    room: "Double Sharing With Food",
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
@@ -93,10 +83,10 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>Crossing PG | Comfortable PG Accommodation in Noida</title>
+        <title>Crossing PG | Comfortable PG Accommodation in Ghaziabad</title>
         <meta
           name="description"
-          content="Explore Crossing PG, a comfortable PG accommodation in Noida. Discover rooms, facilities and booking information."
+          content="Explore Crossing PG in Om Vihar Colony, Crossing Republik, Ghaziabad. Discover rooms, facilities and booking information."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
@@ -139,7 +129,7 @@ export default function Home() {
               </h1>
               <p>
                 Comfortable rooms, essential facilities and a welcoming
-                environment for students and working professionals in Noida.
+                environment for students and working professionals in Ghaziabad.
               </p>
 
               <div className="hero-actions">
@@ -152,7 +142,7 @@ export default function Home() {
               </div>
 
               <div className="hero-location">
-                <span>📍</span> Noida, Uttar Pradesh
+                <span>📍</span> Om Vihar Colony, Behind ABES Engineering College, Crossing Republik, Ghaziabad
               </div>
             </div>
           </div>
@@ -171,7 +161,7 @@ export default function Home() {
             </div>
             <div>
               <span>📍</span>
-              <div><strong>Noida Location</strong><small>Convenient city living</small></div>
+              <div><strong>Ghaziabad Location</strong><small>ABES Engineering College</small></div>
             </div>
           </div>
         </section>
@@ -206,7 +196,7 @@ export default function Home() {
               <p>
                 Finding a comfortable place to stay is an important part of
                 everyday life. Crossing PG aims to provide a welcoming,
-                convenient and comfortable PG experience in Noida.
+                convenient and comfortable PG experience in Ghaziabad.
               </p>
               <p>
                 Whether you are a student or a working professional, explore
@@ -235,7 +225,7 @@ export default function Home() {
             </div>
 
             <div className="room-filters">
-              {["All", "Single", "Double", "Triple"].map((type) => (
+              {["All", "Single", "Double"].map((type) => (
                 <button
                   key={type}
                   className={activeRoom === type ? "filter active" : "filter"}
@@ -266,20 +256,28 @@ export default function Home() {
                         <strong>₹{room.price.toLocaleString("en-IN")}</strong>
                         <small>/ person / month</small>
                       </div>
-                      <a
-                        href={`/rooms/${room.id}`}
-                        className="room-button"
-                      >
-                        View Details →
-                      </a>
+                      <div className="room-actions">
+                        <a
+                          href="#contact"
+                          className="room-button"
+                          onClick={() =>
+                            setForm((current) => ({ ...current, room: room.name }))
+                          }
+                        >
+                          Book This Room →
+                        </a>
+                        <a href={`/rooms/${room.id}`} className="room-details-link">
+                          View Details
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </article>
               ))}
             </div>
             <p className="sample-note">
-              * Room prices are sample values for design purposes. Confirm
-              actual rent, deposit and availability with the property owner.
+              Room prices include food. Confirm availability and meal timings
+              with the property owner.
             </p>
           </div>
         </section>
@@ -408,7 +406,7 @@ export default function Home() {
                 information.
               </p>
               <div className="contact-detail">
-                <span>📍</span><div><strong>Our Location</strong><p>Noida, Uttar Pradesh, India</p></div>
+                <span>📍</span><div><strong>Our Location</strong><p>Om Vihar Colony, Behind ABES Engineering College, Crossing Republik, Ghaziabad, Uttar Pradesh 201016</p></div>
               </div>
               <div className="contact-detail">
                 <span>🏠</span><div><strong>Property</strong><p>Crossing PG</p></div>
@@ -455,9 +453,8 @@ export default function Home() {
                     value={form.room}
                     onChange={(e) => setForm({ ...form, room: e.target.value })}
                   >
-                    <option>Single Occupancy</option>
-                    <option>Double Sharing</option>
-                    <option>Triple Sharing</option>
+                    <option>Single Occupancy With Food</option>
+                    <option>Double Sharing With Food</option>
                   </select>
 
                   <label>Message</label>
@@ -490,7 +487,7 @@ export default function Home() {
               />
             </a>
             <p>
-              A comfortable PG accommodation experience in Noida for students
+              A comfortable PG accommodation experience in Ghaziabad for students
               and working professionals.
             </p>
           </div>
@@ -510,8 +507,13 @@ export default function Home() {
           </div>
           <div>
             <h4>Our Location</h4>
-            <p>Noida, Uttar Pradesh, India</p>
+            <p>Om Vihar Colony, Behind ABES Engineering College, Crossing Republik, Ghaziabad, Uttar Pradesh 201016</p>
             <a href="#contact">Send an enquiry →</a>
+          </div>
+          <div>
+            <h4>Contact Us</h4>
+            <a href="tel:+919142416783">+91 9142416783</a>
+            <a href="mailto:info@crossingpg.in">info@crossingpg.in</a>
           </div>
         </div>
         <div className="footer-bottom">

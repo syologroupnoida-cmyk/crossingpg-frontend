@@ -110,7 +110,7 @@ export default function Rooms() {
             <div className="modal-header"><h3>{editing ? "Edit Room" : "Add New Room"}</h3><button className="admin-button secondary" onClick={() => setModal(false)}>Close</button></div>
             <form className="admin-form" onSubmit={saveRoom}>
               <label>Room Number<input required value={form.roomNumber} onChange={(e) => setForm({ ...form, roomNumber: e.target.value })} /></label>
-              <label>Sharing Type<select value={form.sharingType} onChange={(e) => setForm({ ...form, sharingType: e.target.value })}><option>Single</option><option>Double</option><option>Triple</option></select></label>
+              <label>Sharing Type<select value={form.sharingType} onChange={(e) => setForm({ ...form, sharingType: e.target.value })}><option>Single</option><option>Double</option></select></label>
               <label>Total Beds<input required type="number" min="1" value={form.totalBeds} onChange={(e) => setForm({ ...form, totalBeds: e.target.value })} /></label>
               <label>Available Beds<input required type="number" min="0" value={form.availableBeds} onChange={(e) => setForm({ ...form, availableBeds: e.target.value })} /></label>
               <label>Monthly Rent (₹)<input required type="number" min="0" value={form.monthlyRent} onChange={(e) => setForm({ ...form, monthlyRent: e.target.value })} /></label>
