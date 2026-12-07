@@ -9,7 +9,7 @@ const RoomSchema = new mongoose.Schema(
     },
     sharingType: {
       type: String,
-      enum: ["Single", "Double", "Triple"],
+      enum: ["Single", "Double"],
       required: true,
     },
     totalBeds: {
