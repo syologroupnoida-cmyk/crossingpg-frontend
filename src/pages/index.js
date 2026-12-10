@@ -110,9 +110,14 @@ export default function Home() {
             <a href="#contact">Contact</a>
           </nav>
 
-          <a href="#contact" className="nav-button">
-            Book Your Room
-          </a>
+          <div className="header-actions">
+            <a href="/aangan" className="angan-nav-button">
+              Aangan
+            </a>
+            <a href="#contact" className="nav-button">
+              Book Your Room
+            </a>
+          </div>
         </div>
       </header>
 
